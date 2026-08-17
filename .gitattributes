@@ -1,0 +1,17 @@
+# Normaliza quebras de linha: LF no repositorio para todo arquivo de texto
+* text=auto eol=lf
+
+# Scripts do Windows precisam de CRLF
+*.bat text eol=crlf
+*.cmd text eol=crlf
+
+# O wrapper do Gradle e um shell script: sempre LF
+gradlew text eol=lf
+
+# Arquivos binarios nao devem ser convertidos
+*.jar binary
+*.png binary
+*.jpg binary
+*.gif binary
+*.ico binary
+*.pdf binary
