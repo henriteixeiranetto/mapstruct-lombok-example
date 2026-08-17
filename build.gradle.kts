@@ -14,6 +14,7 @@ version = "1.0-SNAPSHOT"
 val mapstructVersion = "1.5.5.Final"
 val lombokVersion = "1.18.42"
 val lombokMapstructBinding = "0.2.0"
+val junitVersion = "5.11.4"
 
 repositories {
     mavenCentral()
@@ -27,6 +28,19 @@ dependencies {
     annotationProcessor("org.projectlombok:lombok:$lombokVersion")
     annotationProcessor("org.projectlombok:lombok-mapstruct-binding:$lombokMapstructBinding")
     annotationProcessor("org.mapstruct:mapstruct-processor:$mapstructVersion")
+
+    testImplementation("org.junit.jupiter:junit-jupiter:$junitVersion")
+    testRuntimeOnly("org.junit.platform:junit-platform-launcher")
+
+    testCompileOnly("org.projectlombok:lombok:$lombokVersion")
+    testAnnotationProcessor("org.projectlombok:lombok:$lombokVersion")
+}
+
+tasks.test {
+    useJUnitPlatform()
+    testLogging {
+        events("passed", "skipped", "failed")
+    }
 }
 
 configure<CheckstyleExtension> {

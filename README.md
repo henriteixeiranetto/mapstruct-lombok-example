@@ -26,6 +26,9 @@ src/main/java/com/henrique/examplegradle/
 ├── dto/UserDTO.java       # id, name, birthday
 ├── model/UserModel.java   # code, username, birthday
 └── mapper/UserMapper.java # interface MapStruct
+
+src/test/java/com/henrique/examplegradle/
+└── mapper/UserMapperTest.java
 ```
 
 O ponto do exemplo é que DTO e model têm a **mesma forma com nomes diferentes**:
@@ -91,6 +94,27 @@ build/generated/sources/annotationProcessor/java/main/
 
 Vale abrir e ler — é Java comum, sem reflexão, e mostra exatamente o que as
 anotações produziram.
+
+## Testes
+
+```bash
+./gradlew test
+```
+
+O `UserMapperTest` cobre cinco casos: a conversão em cada sentido, a ida e volta
+nos dois sentidos, e o tratamento de entrada nula.
+
+Os testes de ida e volta são os mais úteis aqui:
+
+```java
+UserDTO resultado = mapper.toDTO(mapper.toModel(original));
+assertEquals(original, resultado);
+```
+
+Eles verificam que os dois métodos são inversos de verdade. Se alguém alterar um
+`@Mapping` e o `@InheritInverseConfiguration` deixar de espelhar corretamente, é
+esse teste que quebra — e a comparação funciona porque o `@Data` do Lombok gera
+o `equals()` comparando todos os campos.
 
 ## Checkstyle
 
